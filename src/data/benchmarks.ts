@@ -9,6 +9,7 @@ export interface Benchmark {
     date: string;
     description: string;
     url: string;
+    paperUrl?: string;
     orgs?: BenchmarkOrg[];
 }
 
@@ -19,6 +20,7 @@ export const BENCHMARKS: Benchmark[] = [
         description:
             "Can an AI agent learn and adapt to changing business context to resolve customer issues?",
         url: "https://c2abench.com/",
+        paperUrl: "https://arxiv.org/pdf/2611.40555",
         orgs: [
             { name: "New Measure", url: "https://newmeasure.ai/" },
             { name: "Observe.AI", url: "https://www.observe.ai/" },

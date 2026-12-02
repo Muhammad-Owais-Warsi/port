@@ -21,58 +21,72 @@ const { heading = "Benchmarks & Research" } = Astro.props;
             {
                 BENCHMARKS.map((item) => (
                     <article class="flex flex-col gap-2.5">
-                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
-                            <div class="space-y-0.5">
-                                <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                                    <a
-                                        href={item.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="group inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-foreground hover:text-primary"
-                                    >
-                                        <span>{item.name}</span>
-                                        <FiArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
-                                    </a>
-                                    {item.subtitle && (
-                                        <span class="text-xs sm:text-sm text-muted-foreground">
-                                            — {item.subtitle}
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a
+                                    href={item.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="group inline-flex items-center gap-1.5 text-sm sm:text-base font-semibold text-foreground hover:text-primary"
+                                >
+                                    <span>{item.name}</span>
+                                    <FiArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                                </a>
+
+                                {item.paperUrl && (
+                                    <>
+                                        <span
+                                            aria-hidden="true"
+                                            class="text-border"
+                                        >
+                                            |
                                         </span>
-                                    )}
-                                </div>
-                                {item.orgs && item.orgs.length > 0 && (
-                                    <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-xs text-muted-foreground">
-                                        <span>Built with</span>
-                                        {item.orgs.map((org, i) => (
-                                            <>
-                                                {i > 0 && (
-                                                    <span>
-                                                        {i ===
-                                                        item.orgs!.length - 1
-                                                            ? "&"
-                                                            : ","}
-                                                    </span>
-                                                )}
-                                                <a
-                                                    href={org.url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    class="font-medium text-foreground/80 hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary"
-                                                >
-                                                    {org.name}
-                                                </a>
-                                            </>
-                                        ))}
-                                    </div>
+                                        <a
+                                            href={item.paperUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="group inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-foreground hover:text-primary"
+                                        >
+                                            <span>Paper</span>
+                                            <FiArrowUpRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary" />
+                                        </a>
+                                    </>
                                 )}
                             </div>
-                            <span class="text-xs font-semibold text-foreground/60 whitespace-nowrap">
+
+                            <span class="text-xs font-medium text-muted-foreground whitespace-nowrap">
                                 {item.date}
                             </span>
                         </div>
 
-                        <p class="text-foreground/75 text-sm sm:text-base leading-snug">
+                        <p class="text-foreground/75 text-sm sm:text-base leading-relaxed">
                             {item.description}
                         </p>
+
+                        {item.orgs && item.orgs.length > 0 && (
+                            <div class="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
+                                <span>Built with</span>
+                                {item.orgs.map((org, i) => (
+                                    <>
+                                        {i > 0 && (
+                                            <span>
+                                                {i === item.orgs!.length - 1
+                                                    ? "&"
+                                                    : ","}
+                                            </span>
+                                        )}
+                                        <a
+                                            href={org.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="font-medium text-foreground/80 hover:text-primary underline underline-offset-4 decoration-border hover:decoration-primary"
+                                        >
+                                            {org.name}
+                                        </a>
+                                    </>
+                                ))}
+                            </div>
+                        )}
                     </article>
                 ))
             }

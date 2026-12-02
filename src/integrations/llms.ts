@@ -51,6 +51,7 @@ interface ParsedBenchmark {
     date: string;
     description: string;
     url: string;
+    paperUrl?: string;
     orgs: { name: string; url: string }[];
 }
 
@@ -92,7 +93,7 @@ function parseBenchmarks(filePath: string): ParsedBenchmark[] {
             ? block.replace(orgsMatch[0], "")
             : block;
         const getField = (key: string) =>
-            withoutOrgs.match(new RegExp(`${key}:\\s*"([^"]*)"`))?.[1] ?? "";
+            withoutOrgs.match(new RegExp(`\\b${key}:\\s*"([^"]*)"`))?.[1] ?? "";
 
         const orgs: { name: string; url: string }[] = [];
         if (orgsMatch) {
@@ -111,6 +112,7 @@ function parseBenchmarks(filePath: string): ParsedBenchmark[] {
             date: getField("date"),
             description: getField("description"),
             url: getField("url"),
+            paperUrl: getField("paperUrl") || undefined,
             orgs,
         };
     });
@@ -246,8 +248,10 @@ function generateLlmsTxt(): string {
         const meta = [builtWith, b.date].filter(Boolean).join(", ");
         const rawDesc = (b.description ?? "").trim();
         const desc = /[.?!]$/.test(rawDesc) ? rawDesc : `${rawDesc}.`;
+        const links = [`[Link](${b.url})`];
+        if (b.paperUrl) links.push(`[Paper](${b.paperUrl})`);
         lines.push(
-            `- **${b.name}**${meta ? ` (${meta})` : ""}: ${desc} [Link](${b.url})`
+            `- **${b.name}**${meta ? ` (${meta})` : ""}: ${desc} ${links.join(" · ")}`
         );
     }
     lines.push("");
