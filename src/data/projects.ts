@@ -10,6 +10,12 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
     {
+        name: "Arc",
+        description: "The API client your agent can drive.",
+        url: "https://muhammad-owais-warsi.github.io/arc/",
+        stack: ["Rust"],
+    },
+    {
         name: "ttfx-js",
         description: "A lightweight JavaScript toolkit for terminal text effects.",
         url: "https://muhammad-owais-warsi.github.io/ttfx-js/",

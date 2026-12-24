@@ -26,4 +26,12 @@ export const BENCHMARKS: Benchmark[] = [
             { name: "Observe.AI", url: "https://www.observe.ai/" },
         ],
     },
+    {
+        name: "How do LLMs behave under time pressure?",
+        date: "Dec 2026",
+        description:
+            "Does telling a coding model it has 15 seconds or 2 hours change how it works? Seven models, 15 tasks, 315 runs.",
+        url: "https://newmeasure.ai/research/time-pressure",
+        orgs: [{ name: "New Measure", url: "https://newmeasure.ai/" }],
+    },
 ];
