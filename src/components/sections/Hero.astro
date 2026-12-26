@@ -1,4 +1,6 @@
 ---
+import { FiArrowUpRight, FiCalendar } from "react-icons/fi";
+
 interface Props {
     heading?: string;
     description?: string;
@@ -18,5 +20,15 @@ const {
         <p class="mt-2 text-xs sm:text-sm text-muted-foreground">
             <Fragment set:html={description} />
         </p>
+        <a
+            href="https://cal.com/muhammad-owais-warsi-zognav"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-primary hover:underline underline-offset-4"
+        >
+            <FiCalendar className="h-3.5 w-3.5" />
+            <span>Book a call</span>
+            <FiArrowUpRight className="h-3.5 w-3.5 opacity-70" />
+        </a>
     </div>
 </section>

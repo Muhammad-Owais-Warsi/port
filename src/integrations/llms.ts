@@ -223,6 +223,12 @@ function generateLlmsTxt(): string {
         "Muhammad Owais Warsi is a full stack developer who builds products across the stack — from full stack applications to SDKs and developer tools. He writes about systems, databases, networking, and software engineering."
     );
     lines.push("");
+    lines.push("## Contact");
+    lines.push("");
+    lines.push(
+        "- [Book a call](https://cal.com/muhammad-owais-warsi-zognav): Schedule a call with Muhammad Owais Warsi."
+    );
+    lines.push("");
     lines.push("## Work Experience");
     lines.push("");
     for (const exp of experiences) {
